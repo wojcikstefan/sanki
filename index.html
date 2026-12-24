@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Sanki</title>
+<meta name="claude:search" content="A realistic 3D winter sled game in the browser. The player walks on a snowy hill, jumps on a wooden sled, rides down past a barn and an old house to a frozen lake, collects presents, and a black schnauzer runs along. First-person view, low winter sun, keyboard and mouse. Also called sanki or sledding game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#c9d8ea;color:#fff;font:600 16px/1.5 Nunito,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.ready #c{opacity:1}
+.playing #c{cursor:none}
+#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;padding:clamp(20px,5vw,64px);background:linear-gradient(20deg,#0d2036d0,#14304f60 40%,#14304f00 65%);transition:opacity .4s}
+.playing #menu{opacity:0;pointer-events:none;visibility:hidden}
+h1{font:400 clamp(72px,14vw,168px)/.86 'Lilita One',Nunito,sans-serif;text-shadow:0 .04em 0 #9db8d4,0 .09em .22em #0a1c3066;margin-bottom:20px}
+#lead{max-width:36ch;font-size:19px;margin-bottom:24px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+#go{font:400 26px/1 'Lilita One',Nunito,sans-serif;padding:18px 34px 20px;border-radius:14px;background:#c8202f;box-shadow:0 5px 0 #7d0f1b;position:relative;overflow:hidden}
+#go:hover{background:#dc2b3b}#go:active{transform:translateY(3px);box-shadow:0 2px 0 #7d0f1b}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bar{position:absolute;inset:auto 0 0;height:6px;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
+.ready #bar{display:none}
+#lang{background:none;padding:0 16px;text-decoration:underline;text-underline-offset:4px}
+#note{margin-top:14px}
+dl{padding:14px 20px;border-radius:14px;background:#14304f9e;display:grid;grid-template-columns:auto auto;gap:5px 16px;text-shadow:0 1px 4px #0a1c30aa}
+dt{font-weight:800;text-align:right}
+i{font-style:normal}#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:0 1px 6px #0a1c30b0}
+.playing #hud{opacity:1}
+.n{position:absolute;bottom:26px;display:flex;align-items:baseline;gap:8px}
+.n b{font:400 46px/1 'Lilita One',Nunito,sans-serif;font-variant-numeric:tabular-nums}
+#a{left:32px;gap:28px;opacity:0;transition:opacity .3s}#a span{display:flex;align-items:baseline;gap:8px}
+.ride #a{opacity:1}#g{right:32px}
+#msg,#hint{position:absolute;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .3s;text-align:center;width:min(90vw,900px)}
+#msg{top:14%;font:400 clamp(24px,3.6vw,42px)/1.2 'Lilita One',Nunito,sans-serif}#hint{bottom:90px;font-size:18px}
+#msg.on,#hint.on{opacity:1}
+@media(max-width:720px){#menu{grid-template-columns:minmax(0,1fr)}dl{font-size:14px}#hint{bottom:96px}}
+@media(max-height:560px){dl{font-size:13px;gap:1px 12px}h1{font-size:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Sanki"></canvas>
+<div id="hud"><div class="n" id="a"><span><b id="speed">0</b><i id="lspeed"></i></span><span><b id="dist">0</b><i id="ldist"></i></span></div><div class="n" id="g"><b id="gifts">0/8</b><i id="lgift"></i></div><div id="msg" role="status"></div><div id="hint"></div></div>
+<main id="menu"><div><h1>Sanki</h1><p id="lead"></p><button id="go"><span id="golabel"></span><span id="bar"></span></button><button id="lang"></button><p id="note"></p></div><dl id="keys"></dl></main>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
